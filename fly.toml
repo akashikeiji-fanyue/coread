@@ -1,12 +1,14 @@
-# fly.toml app configuration file generated for coread on 2026-11-29T14:26:24Z
+# fly.toml app configuration file generated for coread on 2026-11-29T15:51:43Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
 app = 'coread'
 primary_region = 'nrt'
+kill_timeout = '2m'
 
 [build]
+
 [[mounts]]
   source = 'data'
   destination = '/data'
@@ -17,7 +19,7 @@ primary_region = 'nrt'
 [http_service]
   internal_port = 3000
   force_https = true
-  auto_stop_machines = 'stop'
+  auto_stop_machines = true
   auto_start_machines = true
   min_machines_running = 0
   processes = ['app']
